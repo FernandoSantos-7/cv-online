@@ -340,15 +340,27 @@ h2 {
 
 .skill-item:hover { transform: translateY(-10px) scale(1.03); }
 
-.skill-kali:hover { border-color: #58a6ff; color: #58a6ff; background: rgba(88, 166, 255, 0.05); }
-.skill-kali:hover .fa-dragon { color: #58a6ff !important; filter: drop-shadow(0 0 10px rgba(88, 166, 255, 0.8)); }
-.skill-debian:hover { border-color: #d70a53; color: #d70a53; background: rgba(215, 10, 83, 0.05); }
-.skill-python:hover { border-color: #3776ab; color: #3776ab; background: rgba(55, 118, 171, 0.05); }
-.skill-siem:hover { border-color: #ff4500; color: #ff4500; background: rgba(255, 69, 0, 0.05); }
-.skill-sql:hover { border-color: #00758f; color: #00758f; background: rgba(0, 117, 143, 0.05); }
-.skill-pentest:hover { border-color: #3fb950; color: #3fb950; background: rgba(63, 185, 80, 0.05); }
-.skill-js:hover { border-color: #f7df1e; color: #f7df1e; background: rgba(247, 223, 30, 0.05); }
-.skill-html:hover { border-color: #e34f26; color: #e34f26; background: rgba(227, 79, 38, 0.05); }
+/* Cada tarjeta tiene su propio color al pasar el mouse */
+.skill-kali    { --skill-color: #58a6ff; --skill-glow: rgba(88, 166, 255, 0.8); }   /* azul */
+.skill-debian  { --skill-color: #ec4899; --skill-glow: rgba(236, 72, 153, 0.8); }   /* rosa */
+.skill-python  { --skill-color: #a855f7; --skill-glow: rgba(168, 85, 247, 0.8); }   /* violeta */
+.skill-sql     { --skill-color: #00e5ff; --skill-glow: rgba(0, 229, 255, 0.8); }    /* cian */
+.skill-pentest { --skill-color: #39ff14; --skill-glow: rgba(57, 255, 20, 0.8); }    /* verde */
+.skill-js      { --skill-color: #f7df1e; --skill-glow: rgba(247, 223, 30, 0.8); }   /* amarillo */
+.skill-html    { --skill-color: #f97316; --skill-glow: rgba(249, 115, 22, 0.8); }   /* naranja */
+.skill-siem    { --skill-color: #ef4444; --skill-glow: rgba(239, 68, 68, 0.8); }    /* rojo */
+
+.skill-item i { transition: 0.4s; }
+.skill-item:hover {
+  border-color: var(--skill-color);
+  color: var(--skill-color);
+  background: color-mix(in srgb, var(--skill-color) 6%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--skill-color) 25%, transparent);
+}
+.skill-item:hover i {
+  color: var(--skill-color) !important;
+  filter: drop-shadow(0 0 10px var(--skill-glow));
+}
 
 /* 9. FOOTER & ACCIONES UNIFICADAS */
 .footer-actions {
