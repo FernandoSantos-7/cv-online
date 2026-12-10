@@ -437,6 +437,90 @@ h2 {
     font-size: 30px;
   }
 }
+
+/* EFECTO 6: ZOOM DE CERTIFICADOS (LIGHTBOX) */
+.credential-tile:not(.locked) img { cursor: zoom-in; }
+.zoom-hint {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: rgba(13, 17, 23, 0.85);
+  border: 1px solid var(--border-color);
+  color: var(--title-cert);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+}
+.credential-tile:not(.locked):hover .zoom-hint { opacity: 1; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 4, 9, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+
+.lightbox-frame {
+  max-width: 95vw;
+  max-height: 80vh;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--title-cert);
+  box-shadow: 0 0 40px rgba(251, 146, 60, 0.25);
+}
+
+.lightbox-frame img {
+  display: block;
+  max-width: 95vw;
+  max-height: 80vh;
+  object-fit: contain;
+  cursor: zoom-in;
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+.lightbox.open .lightbox-frame img { transform: scale(1); }
+.lightbox.open .lightbox-frame.zoomed img { cursor: zoom-out; transform: scale(2); transition: transform 0.15s ease; }
+
+.lightbox-caption {
+  color: #f0f6fc;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.lightbox-help { color: var(--text-dim); font-family: 'Space Mono', monospace; font-size: 0.75rem; }
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+.lightbox-close:hover { border-color: var(--alert-red); color: var(--alert-red); }
     </style>
 </head>
 <body>
@@ -619,6 +703,15 @@ h2 {
     </div>
 </div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificado ampliado">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    <div class="lightbox-frame" id="lightbox-frame">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-help">> Click en la imagen para hacer zoom · ESC para cerrar</div>
+</div>
+
 <a href="#" id="wa-btn" class="whatsapp-float" title="Contactame por WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
 </a>
@@ -704,6 +797,60 @@ document.getElementById('wa-btn').addEventListener('click', function(e) {
     const msg = encodeURIComponent("Hola Fernando, estuve viendo tu portfolio y me gustaría contactarme con vos.");
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
 });
+// 5. ZOOM DE CERTIFICADOS (LIGHTBOX)
+const lightbox = document.getElementById('lightbox');
+const lbFrame = document.getElementById('lightbox-frame');
+const lbImg = document.getElementById('lightbox-img');
+const lbCaption = document.getElementById('lightbox-caption');
+
+function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbFrame.classList.remove('zoomed');
+    document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.credential-tile:not(.locked)').forEach((tile) => {
+    const img = tile.querySelector('img');
+    if (!img) return;
+    const hint = document.createElement('span');
+    hint.className = 'zoom-hint';
+    hint.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i>';
+    tile.appendChild(hint);
+
+    img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        const title = tile.querySelector('h3');
+        const info = tile.querySelector('p');
+        lbCaption.textContent = (title ? title.textContent : '') + (info ? ' — ' + info.textContent : '');
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    });
+});
+
+// Click en la imagen: zoom x2 que sigue al mouse / dedo
+lbImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lbFrame.classList.toggle('zoomed');
+    moveZoom(e);
+});
+
+function moveZoom(e) {
+    if (!lbFrame.classList.contains('zoomed')) { lbImg.style.transformOrigin = 'center center'; return; }
+    const rect = lbFrame.getBoundingClientRect();
+    const point = e.touches ? e.touches[0] : e;
+    const x = ((point.clientX - rect.left) / rect.width) * 100;
+    const y = ((point.clientY - rect.top) / rect.height) * 100;
+    lbImg.style.transformOrigin = `${x}% ${y}%`;
+}
+lbFrame.addEventListener('mousemove', moveZoom);
+lbFrame.addEventListener('touchmove', (e) => {
+    if (lbFrame.classList.contains('zoomed')) { e.preventDefault(); moveZoom(e); }
+}, { passive: false });
+
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 </script>
 
 </body>
