@@ -105,7 +105,7 @@ h1:hover {
 
 .target-role { color: var(--terminal-green); font-family: 'Space Mono', monospace; font-size: 1.2rem; }
 
-/* 4. FASE 1: TERMINAL INTERACTIVA CHMOD777 */
+/* 4. FASE 1: TERMINAL INTERACTIVA */
 .terminal-container {
   background: #000;
   border-radius: 8px;
@@ -546,9 +546,9 @@ h2 {
 
 <div class="container" id="inicio">
     <div class="hero">
-        <div class="badge">● SISTEMAS GUBERNAMENTALES ACTIVOS: OK</div>
+        <div class="badge">● DISPONIBLE PARA SOC / NOC L1</div>
         <h1>Fernando Santos</h1>
-        <div class="target-role">> Cybersecurity Analyst | SOC Analyst</div>
+        <div class="target-role">> Analista de Sistemas | Ciberseguridad en formación (SOC / NOC)</div>
     </div>
 
     <div class="terminal-container reveal">
@@ -557,7 +557,7 @@ h2 {
         </div>
         <div id="terminal-content"></div>
         <div class="terminal-input-line" id="input-area" style="display:none;">
-            <span>chmod777@fsantos:~#</span>
+            <span>fsantos@lab:~$</span>
             <input type="text" id="cmd-input" autocomplete="off" placeholder="Escribí 'help' o 'scan'...">
         </div>
     </div>
@@ -569,9 +569,9 @@ h2 {
                 <span class="company">Ministerio de Capital Humano</span>
                 <span class="date">2025 - PRESENTE</span>
             </div>
-            <h3>Analista de Sistemas & Monitoreo</h3>
+            <h3>Analista de Sistemas de Información</h3>
             <p style="font-size: 0.9rem; color: var(--text-dim); margin-top: 10px;">
-                Me encargo de monitorear la infraestructura crítica gubernamental y de dar respuesta ante incidentes de red.
+                Elaboración de informes y reportes de datos para distintas áreas. Resolución de incidencias dentro de mi alcance y derivación de casos complejos mediante órdenes de trabajo (tickets internos), respetando los protocolos establecidos.
             </p>
         </div>
 
@@ -596,8 +596,8 @@ h2 {
                 <p style="font-size: 0.75rem; color: var(--text-dim);"><span class="pulse"></span> TRÁFICO EN VIVO</p>
             </div>
             <div class="siem-card reveal">
-                <p class="siem-title">Infraestructura Crítica</p>
-                <div class="siem-val" style="color: var(--accent-blue);">GUBERNAMENTAL</div>
+                <p class="siem-title">Entorno</p>
+                <div class="siem-val" style="color: var(--accent-blue);">LAB VIRTUAL</div>
                 <p style="font-size: 0.75rem; color: var(--text-dim);"><span class="pulse"></span> FIREWALL: ACTIVE</p>
             </div>
         </div>
@@ -606,7 +606,7 @@ h2 {
     <div id="bunker">
         <h2><i class="fa-solid fa-vault"></i> Búnker de Certificados</h2>
         <p style="color: var(--text-dim); margin-bottom: 25px; font-size: 0.9rem; max-width: 700px; font-family: 'Space Mono', monospace;">
-            > Acá van a ir mis certificaciones a medida que las voy teniendo durante mi formación en ciberseguridad.
+            > Formación verificable: certificados aprobados durante mi carrera en ciberseguridad.
         </p>
         <div class="credential-grid">
             <!-- NUEVO CERTIFICADO: Cloud Computing: Infraestructura en la Nube -->
@@ -730,10 +730,10 @@ h2 {
 
 <script>
 // 1. LÓGICA DE LA TERMINAL
-const text = `> chmod 777 access_granted... [OK]
+const text = `> Cargando perfil... [OK]
 > Fetching profile: Fernando Santos
-> Role: Cybersecurity Analyst / SOC Analyst [ACTIVE]
-> Env: Infraestructura Crítica Gubernamental
+> Role: Analista de Sistemas | Ciberseguridad en formación
+> Lab: Debian · Ubuntu · CentOS · Kali (VirtualBox)
 > Vault: Búnker de Certificados Desbloqueado.
 > [SYSTEM READY] Escribí 'help' para comandos.\n`;
 
@@ -758,7 +758,7 @@ window.onload = typeWriter;
 input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         const val = input.value.toLowerCase().trim();
-        terminal.innerHTML += `\nchmod777@fsantos:~# ${input.value}\n`;
+        terminal.innerHTML += `\nfsantos@lab:~$ ${input.value}\n`;
         if (val === "help") {
             terminal.innerHTML += `> Comandos disponibles:
   [scan]  - Simular nmap escaneo de red.
@@ -769,7 +769,7 @@ input.addEventListener("keydown", (e) => {
         } else if (val === "clear") {
             terminal.innerHTML = "> Consola reiniciada.\n";
         } else if (val === "about") {
-            terminal.innerHTML += "> Fernando Santos: Analista enfocado en ciberseguridad, hardening y respuesta ante incidentes en el sector gubernamental.\n";
+            terminal.innerHTML += "> Fernando Santos: Analista de Sistemas en formación en ciberseguridad (Educación IT). Practico en un laboratorio virtual con Linux y herramientas como Nmap.\n";
         } else if (val !== "") {
             terminal.innerHTML += `> Comando '${val}' no reconocido. Escribí 'help' para opciones.\n`;
         }
